@@ -432,3 +432,13 @@ Route::middleware(['auth', 'role:super_admin'])
         Route::put('/security/password', [SuperAdminController::class, 'updatePassword'])->name('security.password');
 
     });
+
+    Route::get('/cek-vercel', function () {
+    return [
+        'app_env' => config('app.env'),
+        'app_key_loaded' => !empty(config('app.key')),
+        'session_driver' => config('session.driver'),
+        'db_default' => config('database.default'),
+        'db_host' => config('database.connections.pgsql.host'),
+    ];
+});
