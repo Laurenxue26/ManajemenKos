@@ -434,11 +434,18 @@ Route::middleware(['auth', 'role:super_admin'])
     });
 
     Route::get('/cek-vercel', function () {
-    return [
-        'app_env' => config('app.env'),
-        'app_key_loaded' => !empty(config('app.key')),
-        'session_driver' => config('session.driver'),
-        'db_default' => config('database.default'),
-        'db_host' => config('database.connections.pgsql.host'),
-    ];
+    try {
+        session()->put('tes_vercel', 'berhasil_' . now());
+        session()->save();
+        return [
+            'status' => 'SESSION_SAVED',
+            'session_id' => session()->getId(),
+            'total_sessions_in_db' => \Illuminate\Support\Facades\DB::table('sessions')->count(),
+        ];
+    } catch (\Throwable $e) {
+        return [
+            'status' => 'ERROR',
+            'message' => $e->getMessage(),
+        ];
+    }
 });
