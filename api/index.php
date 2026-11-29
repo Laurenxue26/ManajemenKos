@@ -14,5 +14,11 @@ foreach ($storageDirs as $dir) {
     }
 }
 
+foreach ($_SERVER as $key => $value) {
+    if (is_string($value) && getenv($key) === false) {
+        putenv("$key=$value");
+    }
+}
+
 chdir(__DIR__ . '/..');
 require __DIR__ . '/../public/index.php';
