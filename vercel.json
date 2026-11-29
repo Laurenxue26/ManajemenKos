@@ -1,0 +1,32 @@
+{
+    "version": 2,
+    "framework": null,
+    "functions": {
+        "api/index.php": {
+            "runtime": "vercel-php@0.7.2"
+        }
+    },
+    "routes": [
+        {
+            "src": "/(.*)",
+            "dest": "/api/index.php"
+        }
+    ],
+    "env": {
+        "APP_NAME": "INNORA",
+        "APP_ENV": "production",
+        "APP_DEBUG": "false",
+        "APP_URL": "",
+        "APP_KEY": "",
+        "DB_CONNECTION": "pgsql",
+        "DB_HOST": "",
+        "DB_PORT": "5432",
+        "DB_DATABASE": "postgres",
+        "DB_USERNAME": "",
+        "DB_PASSWORD": "",
+        "DB_SSLMODE": "require",
+        "SUPABASE_URL": "",
+        "SUPABASE_ANON_KEY": ""
+    },
+    "outputDirectory": "public"
+}
