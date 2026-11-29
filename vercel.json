@@ -1,40 +1,39 @@
 {
-  "version": 2,
-  "framework": null,
-  "outputDirectory": "public",
-  "functions": {
-    "api/index.php": {
-      "runtime": "vercel-php@0.7.1"
-    }
-  },
-  "routes": [
-    {
-      "src": "/build/(.*)",
-      "dest": "/public/build/$1"
+    "version": 2,
+    "framework": null,
+    "outputDirectory": "public",
+    "functions": {
+        "api/index.php": {
+            "runtime": "vercel-php@0.7.1"
+        }
     },
-    {
-      "src": "/(css|js|images|storage|favicon\\.ico|robots\\.txt)/(.*)",
-      "dest": "/public/$1/$2"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/api/index.php"
+    "routes": [
+        {
+            "src": "/build/(.*)",
+            "dest": "/public/build/$1"
+        },
+        {
+            "src": "/(css|js|images|storage|favicon\\.ico|robots\\.txt)/(.*)",
+            "dest": "/public/$1/$2"
+        },
+        {
+            "src": "/(.*)",
+            "dest": "/api/index.php"
+        }
+    ],
+    "env": {
+        "APP_ENV": "production",
+        "APP_DEBUG": "true",
+        "APP_CONFIG_CACHE": "/tmp/bootstrap/cache/config.php",
+        "APP_EVENTS_CACHE": "/tmp/bootstrap/cache/events.php",
+        "APP_PACKAGES_CACHE": "/tmp/bootstrap/cache/packages.php",
+        "APP_ROUTES_CACHE": "/tmp/bootstrap/cache/routes.php",
+        "APP_SERVICES_CACHE": "/tmp/bootstrap/cache/services.php",
+        "VIEW_COMPILED_PATH": "/tmp/storage/framework/views",
+        "CACHE_STORE": "array",
+        "SESSION_DRIVER": "cookie",
+        "SESSION_SECURE_COOKIE": "true",
+        "SESSION_SAME_SITE": "lax",
+        "LOG_CHANNEL": "stderr"
     }
-  ],
-  "env": {
-    "APP_ENV": "production",
-    "APP_DEBUG": "true",
-    "APP_CONFIG_CACHE": "/tmp/bootstrap/cache/config.php",
-    "APP_EVENTS_CACHE": "/tmp/bootstrap/cache/events.php",
-    "APP_PACKAGES_CACHE": "/tmp/bootstrap/cache/packages.php",
-    "APP_ROUTES_CACHE": "/tmp/bootstrap/cache/routes.php",
-    "APP_SERVICES_CACHE": "/tmp/bootstrap/cache/services.php",
-    "VIEW_COMPILED_PATH": "/tmp/storage/framework/views",
-    "CACHE_STORE": "array",
-    "SESSION_DRIVER": "cookie",
-    "SESSION_SECURE_COOKIE": "true",
-    "SESSION_SAME_SITE": "lax",
-    "SESSION_DOMAIN": "manajemen-kos-sandy.vercel.app",
-    "LOG_CHANNEL": "stderr"
-  }
 }
